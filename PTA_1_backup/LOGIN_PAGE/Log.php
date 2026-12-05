@@ -67,7 +67,7 @@ if ($_SERVER["REQUEST_METHOD"] == "POST") {
 
     } else {
 
-        header('Location: login.php?error=invalid&role=' . rawurlencode($role));
+        header('Location: index.php?error=invalid&role=' . rawurlencode($role));
         exit();
 
     }
