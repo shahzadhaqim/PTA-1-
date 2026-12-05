@@ -1,0 +1,179 @@
+/* Shared, low motion polish for the PTA portal. Existing markup and layout stay intact. */
+:root {
+    --pta-motion-ease: cubic-bezier(.22, 1, .36, 1);
+    --pta-motion-fast: 260ms;
+    --pta-motion-normal: 420ms;
+}
+
+@keyframes pta-enter-up {
+    from { opacity: 0; transform: translate3d(0, 12px, 0); }
+    to { opacity: 1; transform: translate3d(0, 0, 0); }
+}
+
+@keyframes pta-enter-card {
+    from { opacity: 0; transform: translate3d(0, 14px, 0) scale(.99); }
+    to { opacity: 1; transform: translate3d(0, 0, 0) scale(1); }
+}
+
+@keyframes pta-modal-enter {
+    from { opacity: 0; transform: translate3d(0, 12px, 0) scale(.985); }
+    to { opacity: 1; transform: translate3d(0, 0, 0) scale(1); }
+}
+
+@keyframes pta-toast-enter {
+    from { opacity: 0; transform: translate3d(0, 10px, 0); }
+    to { opacity: 1; transform: translate3d(0, 0, 0); }
+}
+
+/* Page-level entrance */
+.dashboard-wrap,
+.app > .main > .content,
+.app > .main > .topbar,
+.main-container > .content,
+.container,
+.error-card,
+.logout-message {
+    animation: pta-enter-up 480ms var(--pta-motion-ease) both;
+}
+
+/* Stagger visible cards and form sections */
+.card-grid > .dash-card,
+.stats-grid > .stat-card,
+.stats-grid > .alumni-card,
+.stats-grid > .ojt-card,
+.report-card,
+.announcement-card,
+.activity-card,
+.ojt-upload-card {
+    animation: pta-enter-card 440ms var(--pta-motion-ease) both;
+}
+
+.card-grid > :nth-child(1), .stats-grid > :nth-child(1) { animation-delay: 40ms; }
+.card-grid > :nth-child(2), .stats-grid > :nth-child(2) { animation-delay: 100ms; }
+.card-grid > :nth-child(3), .stats-grid > :nth-child(3) { animation-delay: 160ms; }
+.card-grid > :nth-child(4), .stats-grid > :nth-child(4) { animation-delay: 220ms; }
+.ojt-upload-card:nth-child(2) { animation-delay: 90ms; }
+
+/* Cards, buttons, and navigation respond with a small lift */
+.dash-card,
+.stat-card,
+.alumni-card,
+.ojt-card,
+.report-card,
+.announcement-card,
+.activity-card,
+.education-card {
+    transition: transform var(--pta-motion-normal) var(--pta-motion-ease),
+                box-shadow var(--pta-motion-normal) var(--pta-motion-ease),
+                border-color var(--pta-motion-fast) ease;
+}
+
+.dash-card:hover,
+.stat-card:hover,
+.alumni-card:hover,
+.ojt-card:hover,
+.report-card:hover,
+.announcement-card:hover,
+.activity-card:hover,
+.education-card:hover { transform: translateY(-3px); }
+
+.menu-item,
+.menu-item a,
+button,
+.btn-primary,
+.primary-btn,
+.secondary-btn,
+.save-button,
+.card-link {
+    transition: transform var(--pta-motion-fast) var(--pta-motion-ease),
+                box-shadow var(--pta-motion-fast) var(--pta-motion-ease),
+                background-color var(--pta-motion-fast) ease,
+                color var(--pta-motion-fast) ease,
+                border-color var(--pta-motion-fast) ease;
+}
+
+.menu-item:hover,
+.menu-item a:hover { transform: translateX(2px); }
+
+button:not(.menu-item):not(.mobile-menu):not(.close-modal):hover,
+.btn-primary:hover,
+.primary-btn:hover,
+.secondary-btn:hover,
+.save-button:hover { transform: translateY(-2px); }
+
+button:active,
+.btn-primary:active,
+.primary-btn:active,
+.secondary-btn:active,
+.save-button:active { transform: translateY(0) scale(.985); }
+
+/* A brief neon flash gives clear feedback every time a button is pressed. */
+button.pta-neon-press {
+    box-shadow: 0 0 0 2px rgba(34, 211, 238, .75),
+                0 0 12px rgba(34, 211, 238, .8),
+                0 0 28px rgba(99, 102, 241, .55) !important;
+    filter: brightness(1.12) saturate(1.35);
+}
+
+/* Admin tabs/sections, modals, notifications and toast */
+.section.active { animation: pta-enter-up 380ms var(--pta-motion-ease) both; }
+.modal-overlay.show .modal,
+.profile-overlay.show .profile-modal { animation: pta-modal-enter 380ms var(--pta-motion-ease) both; }
+.notification-panel.show { animation: pta-enter-up 300ms var(--pta-motion-ease) both; }
+.toast.show { animation: pta-toast-enter 320ms var(--pta-motion-ease) both; }
+
+/* Scroll reveal is opt-in from JS; pages stay visible when JS is unavailable. */
+.motion-reveal {
+    transition: opacity 520ms var(--pta-motion-ease),
+                transform 520ms var(--pta-motion-ease),
+                box-shadow var(--pta-motion-normal) var(--pta-motion-ease),
+                border-color var(--pta-motion-fast) ease,
+                background-color var(--pta-motion-fast) ease,
+                color var(--pta-motion-fast) ease;
+    transition-delay: var(--reveal-delay, 0ms);
+}
+
+.motion-reveal-pending {
+    opacity: 0 !important;
+    transform: translate3d(0, 16px, 0) !important;
+    animation: none !important;
+    will-change: opacity, transform;
+}
+
+.motion-revealed {
+    opacity: 1;
+    transform: translate3d(0, 0, 0);
+    animation: none !important;
+}
+
+@media (max-width: 640px), (prefers-reduced-motion: reduce) {
+    .motion-reveal,
+    .motion-reveal-pending,
+    .motion-revealed {
+        opacity: 1 !important;
+        transform: none !important;
+        animation: none !important;
+        transition: none !important;
+        will-change: auto;
+    }
+}
+
+/* The existing sidebar open classes already control visibility; smooth their movement. */
+.sidebar,
+.sidebar-overlay,
+.notification-panel,
+.modal-overlay,
+.profile-overlay {
+    transition: transform var(--pta-motion-normal) var(--pta-motion-ease),
+                opacity var(--pta-motion-normal) ease,
+                visibility var(--pta-motion-normal) ease;
+}
+
+@media (prefers-reduced-motion: reduce) {
+    *, *::before, *::after {
+        animation-duration: .01ms !important;
+        animation-iteration-count: 1 !important;
+        scroll-behavior: auto !important;
+        transition-duration: .01ms !important;
+    }
+}

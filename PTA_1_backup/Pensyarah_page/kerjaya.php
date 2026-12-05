@@ -1,0 +1,1 @@
+<?php $page = 'kerjaya'; require __DIR__ . '/pensyarah.php'; ?>
