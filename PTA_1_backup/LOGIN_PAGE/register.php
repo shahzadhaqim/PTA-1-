@@ -4,7 +4,7 @@ require_once 'auth_helpers.php';
 ensureAuthColumns($conn);
 
 if ($_SERVER['REQUEST_METHOD'] !== 'POST') {
-    header('Location: login.php');
+    header('Location: index.php');
     exit();
 }
 
